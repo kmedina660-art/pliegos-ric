@@ -2245,10 +2245,10 @@ async function aiWebFetch(q, box){
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || ('error ' + r.status));
     const res = (d.results || []).filter(x => /^https:\/\//.test(x.url || ''));
-    if (!res.length && !d.answer){ w.innerHTML = '<p>No encontré resultados en internet para eso.</p>'; return true; }
+    if (!res.length){ w.innerHTML = '<p>No encontré resultados en internet para eso.</p>'; return true; }
     const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return ''; } };
     const cut = t => { t = String(t || ''); return t.length > 220 ? t.slice(0, 220) + '…' : t; };
-    w.innerHTML = `<p class="pt">Desde internet:</p>${d.answer ? `<p>${esc(d.answer)}</p>` : ''}${res.map(x => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title || host(x.url))}</b></a><br><span class="pt">${esc(host(x.url))}</span><br>${esc(cut(x.snippet))}</p>`).join('')}<p class="pt">Resultados de la web: revisa siempre la fuente. Para exigencias de la norma, manda el pliego.</p>`;
+    w.innerHTML = `<p class="pt">Desde internet:</p>${res.map(x => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title || host(x.url))}</b></a><br><span class="pt">${esc(host(x.url))}</span><br>${esc(cut(x.snippet))}</p>`).join('')}<p class="pt">Resultados de la web: revisa siempre la fuente. Para exigencias de la norma, manda el pliego.</p>`;
   } catch(e){
     w.innerHTML = `<p>No pude buscar en internet ahora (${esc(e && e.name === 'AbortError' ? 'tiempo agotado' : (e && e.message) || 'sin conexión')}). Usa los botones de abajo para abrir la búsqueda en el navegador.</p>`;
   }

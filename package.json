@@ -1,0 +1,15 @@
+{
+  "name": "pliegos-ric",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Pliegos RIC Chile: asistente para instaladores eléctricos",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/share": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

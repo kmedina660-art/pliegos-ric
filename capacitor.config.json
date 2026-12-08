@@ -1,0 +1,6 @@
+{
+  "appId": "cl.pliegosric.app",
+  "appName": "Pliegos RIC",
+  "webDir": "docs",
+  "android": { "backgroundColor": "#0B2545" }
+}
